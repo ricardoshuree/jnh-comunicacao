@@ -1,46 +1,44 @@
 # Jardins Novo Higienópolis — Guia do Condomínio
 
-Landing page informativa e estática (HTML/CSS/JS puro, sem framework e sem build step),
-pronta para publicar no Vercel.
+Landing page informativa e estática para o condomínio Jardins Novo Higienópolis: cadastros, regras de convivência, comunicados e contato da administração — tudo em uma página só.
+
+**Site no ar:** https://cond-jnh.vercel.app · https://jnh-poa.vercel.app (os dois domínios apontam para o mesmo deploy de produção).
 
 ## Estrutura
 
 ```
-index.html      página única com todo o conteúdo
-styles.css      identidade visual (verde/dourado/bege)
-script.js       índice dinâmico, menu mobile, copiar Wi-Fi, animações de entrada
-vercel.json     cache dos assets estáticos
-assets/         foto da portaria + favicon
+index.html   página única — HTML, CSS e JS embutidos, sem dependências externas
+vercel.json  configuração de deploy (cleanUrls / trailingSlash)
 ```
 
-## Publicar no Vercel com o domínio jnh.vercel.app
+Não há `styles.css`, `script.js` nem pasta `assets/`: todo o CSS vive dentro de `<style>` e todo o JS dentro de `<script>`, no próprio `index.html`. Não são usadas imagens externas — os únicos gráficos são SVGs inline e o favicon é um data URI. Isso mantém o site 100% autocontido, sem build step e sem chamadas de rede além da própria página.
 
-### Opção A — via CLI (mais rápido)
+## Publicar / atualizar no Vercel
+
+O projeto Vercel (`jnh`, no time `f-one`) já está conectado a este repositório: **qualquer push para a branch `main` gera um novo deploy de produção automaticamente**. Não é necessário rodar nada manualmente no dia a dia — basta commitar e dar push.
+
+Para configurar esse mesmo projeto do zero (caso precise recriar), veja as duas opções abaixo.
+
+### Opção A — via CLI
+
 ```bash
 npm i -g vercel
-cd jnh-landing
 vercel            # primeiro deploy (ambiente de preview)
 vercel --prod     # publica em produção
 ```
-Quando a CLI perguntar o **nome do projeto**, digite `jnh`.
-Como não há framework, escolha **"Other"** quando perguntado (não precisa de build command nem output directory — a raiz já é o site).
-O endereço final fica `https://jnh.vercel.app` automaticamente, pois o Vercel usa o nome do projeto como subdomínio padrão.
 
-### Opção B — via painel do Vercel (sem terminal)
-1. Suba esta pasta para um repositório no GitHub (ou arraste a pasta em [vercel.com/new](https://vercel.com/new)).
-2. Em "Configure Project", defina o **Project Name** como `jnh`.
-3. Framework Preset: **Other**. Não é necessário Build Command nem Output Directory.
-4. Clique em Deploy.
-5. Em Project → Settings → Domains, confirme que `jnh.vercel.app` está atribuído (é o padrão gerado a partir do nome do projeto).
+Framework Preset: **Other** (não há build command nem output directory — a raiz já é o site).
+
+### Opção B — via painel do Vercel
+
+Acesse vercel.com/new e importe este repositório do GitHub. Escolha o Framework Preset **Other** e clique em Deploy. Depois, em Project → Settings → Domains, adicione o(s) domínio(s) desejado(s). Nomes de subdomínio `algo.vercel.app` são globais — se o nome exato já estiver em uso por outra conta, o Vercel sugere um sufixo aleatório (ex.: `jnh-sandy.vercel.app`); nesse caso, tente outra variação do nome (foi assim que chegamos a `cond-jnh` e `jnh-poa`).
 
 ## Sobre o conteúdo
 
-Todo o texto foi extraído do guia oficial (imagem fornecida pela administração) e reorganizado
-em 15 seções sequenciais para leitura na web. A senha do Wi-Fi das áreas comuns é exibida
-publicamente, conforme solicitado.
+O texto foi extraído do guia oficial (material fornecido pela administração) e reorganizado em 15 tópicos: os cards `s1` a `s13` reúnem as regras e cadastros na seção "Guia do condomínio", e os itens `s14` (administração) e `s15` (senha do Wi-Fi, exibida publicamente) ficam na faixa de contato. A seção "Comunicados" fica preparada para receber avisos da administração e links de documentos quando existirem; por enquanto mostra um estado vazio.
 
 ## Editar conteúdo depois
 
-Cada seção é um bloco `<article class="card" id="sN" data-title="...">` dentro de `index.html`.
-Basta editar o texto diretamente — o índice do topo e o menu mobile são gerados automaticamente
-a partir desses blocos pelo `script.js`, então não é preciso atualizá-los à mão.
+Cada tópico é um bloco `<article class="card" id="sN" data-title="...">` (ou `<div class="util-card">` para os itens 14 e 15) dentro de `index.html`. Basta editar o texto diretamente ali — o índice do menu (desktop e mobile) é gerado automaticamente a partir desses blocos pelo `<script>` no fim do arquivo, então não é preciso atualizá-lo à mão.
+
+Para editar o visual, os tokens de cor e tipografia estão centralizados no bloco `:root{...}` dentro da tag `<style>`, no topo do arquivo.
